@@ -1,0 +1,52 @@
+const { app, BrowserWindow, screen } = require("electron");
+const assert = require("node:assert/strict");
+const wait = require("node:timers/promises").setTimeout;
+const driver = require("../app/native");
+const { typeWindowsText } = require("../app/input-guard");
+const { windowsChooser } = require("../app/task-files");
+const ffi = require("koffi");
+const user = ffi.load("user32.dll");
+const root = user.func("void *GetAncestor(void *, uint32_t)");
+app.setPath("userData", require("fs").mkdtempSync(require("path").join(app.getPath("temp"), "aifa-field-")));
+app.whenReady().then(async () => {
+  const w = new BrowserWindow({x:0,y:0,width:540,height:320, frame:false});
+  const h = w.getNativeWindowHandle().readBigUInt64LE();
+  const js = code => w.webContents.executeJavaScript(code,true);
+  await w.loadURL("data:text/html," + encodeURIComponent(
+    '<input id="field" style="width:95%;height:90px"><button onclick="pick.click()">Select files</button><input hidden type=file id=pick>'));
+  w.setAlwaysOnTop(true);
+  w.show();
+  w.focus();
+  driver.focus(h);
+  await wait(400);
+  const check = () => assert.equal(driver.active(),h);
+  const {x,y} = w.getContentBounds();
+  const p = screen.dipToScreenPoint({x:x+90,y:y+45});
+  driver.move(p);
+  await wait(60);
+  assert.equal(driver.pointerWindow(p),h);
+  assert.ok(!driver.pressing() && !driver.typing());
+  assert.deepEqual(driver.pointerPosition(),p);
+  driver.click(p,"left",1);
+  await wait(120);
+  check();
+  w.setAlwaysOnTop(false);
+  assert.ok(await js("document.activeElement===field"));
+  const value = "Aifa video title नमस्ते 123";
+  await typeWindowsText(value,driver,check,wait,h);
+  await wait(200);
+  assert.equal(await js("field.value"),value);
+  console.log("Verified native click and exact Unicode text");
+  // Only the isolated Electron fixture stands in for Chrome.
+  require("../app/controls/front").windows = () => hwnd =>
+    hwnd && root(hwnd,3) === h ? {id:"chrome.exe"} : null;
+  await js("document.querySelector('button').click()");
+  for(let i=0;i<50 && driver.active()===h;i++) await wait(100);
+  await wait(450);
+  assert.ok(driver.fileDialog(driver.active()));
+  await windowsChooser()(__filename,AbortSignal.timeout(5000));
+  assert.equal(await js("pick.files[0]?.name"),require("path").basename(__filename));
+  console.log("Verified Select files, native Open and exact selected name");
+  app.exit(0);
+}).catch(e=>{console.error(e);app.exit(1)});
+setTimeout(()=>app.exit(2),15000);

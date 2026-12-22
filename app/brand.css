@@ -1,0 +1,199 @@
+/* Aurora Sky theme & fixed-width movable floating bar for Aifa */
+:root {
+  --color-surface-top: #0f1b38f5;
+  --color-surface-bottom: #081024fa;
+  --color-surface-solid: #0c1630;
+  --color-well: #050b1acc;
+  --color-accent: #0ea5e9;
+  --color-sky: #38bdf8;
+  --color-ice: #7dd3fc;
+  --color-indigo: #6366f1;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-stop: #fb7185;
+  --color-glow: #38bdf866;
+  --color-text: #f8fafc;
+  --color-text-2: #cbd5e1;
+  --color-text-3: #94a3b8;
+  --color-line: #ffffff1f;
+  --color-fill: #ffffff14;
+  --color-fill-hover: #ffffff24;
+  --surface: linear-gradient(
+    180deg,
+    var(--color-surface-top),
+    var(--color-surface-bottom)
+  );
+}
+#bar {
+  width: 320px !important;
+  transition: none !important;
+  -webkit-app-region: drag;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-text) 14%, transparent),
+    inset 0 0 0 1px var(--color-line),
+    0 14px 36px var(--color-shadow);
+}
+#hudOrb {
+  display: none;
+}
+#bar.hud {
+  width: 88px !important;
+  height: 88px !important;
+  border-radius: 50% !important;
+  background: transparent;
+  box-shadow: 0 8px 26px var(--color-shadow);
+  position: relative;
+  overflow: visible;
+  -webkit-app-region: no-drag;
+}
+#bar.hud #command,
+#bar.hud #sheet,
+#bar.hud #settings {
+  display: none !important;
+}
+#bar.hud #hudOrb {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  position: relative;
+  cursor: grab;
+  -webkit-app-region: no-drag;
+}
+#orb {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: block;
+  -webkit-app-region: no-drag;
+}
+#hudTools {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-quick);
+}
+#bar.hud:hover #hudTools,
+#bar.hud.active #hudTools {
+  opacity: 1;
+}
+.hudBtn {
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-solid);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 2px 8px var(--color-shadow);
+}
+.hudBtn:hover {
+  background: var(--color-accent);
+}
+.hudBtn svg {
+  width: 12px;
+  height: 12px;
+}
+#hudToggle {
+  left: -4px;
+  top: 6px;
+}
+#typeBtn {
+  left: -4px;
+  bottom: 6px;
+}
+#hudGear {
+  right: -4px;
+  bottom: 6px;
+}
+#hudHide {
+  right: -4px;
+  top: 6px;
+}
+#command {
+  -webkit-app-region: drag;
+  height: 44px;
+  gap: 8px;
+  padding: 0 7px 0 8px;
+}
+#command img {
+  cursor: grab;
+}
+#command input,
+#command button,
+#sheet,
+#settings,
+#sheet *,
+#settings * {
+  -webkit-app-region: no-drag;
+}
+.head {
+  -webkit-app-region: drag;
+}
+.head button {
+  -webkit-app-region: no-drag;
+}
+#gear,
+#hideBar {
+  margin-left: 0;
+  opacity: 0.78;
+  width: 28px;
+  transition:
+    opacity var(--motion-quick),
+    background var(--motion-quick);
+}
+#gear:hover,
+#hideBar:hover {
+  opacity: 1;
+}
+#go.mic {
+  background: linear-gradient(
+    145deg,
+    var(--color-ice),
+    var(--color-sky) 50%,
+    var(--color-indigo)
+  );
+  color: var(--color-text);
+  box-shadow: 0 2px 12px var(--color-glow);
+}
+#go.mic:hover {
+  filter: brightness(1.1);
+}
+#win {
+  background: var(--surface);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-surface-solid: #f4f9ff;
+    --color-surface-top: #f8fbff;
+    --color-surface-bottom: #e2efff;
+    --color-text: #0b1f44;
+    --color-text-2: #2d4a78;
+    --color-text-3: #4b6b9c;
+    --color-well: #dceafc;
+    --color-fill: color-mix(in srgb, var(--color-text) 7%, transparent);
+    --color-fill-hover: color-mix(in srgb, var(--color-text) 13%, transparent);
+    --color-line: color-mix(in srgb, var(--color-text) 14%, transparent);
+    --color-primary: var(--color-accent);
+    --color-accent: #0284c7;
+    --color-sky: #0ea5e9;
+    --color-ice: #0369a1;
+    --color-indigo: #4f46e5;
+    --color-ok: #059669;
+    --color-outline: var(--color-text-3);
+  }
+  .btn.pri {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+  .btn.pri:hover {
+    background: var(--color-sky);
+  }
+}

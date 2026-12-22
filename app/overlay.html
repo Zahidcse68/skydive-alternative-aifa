@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Opensky Overlay</title>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="label.css" />
+    <style>
+      .mark.pointer {
+        animation: none;
+        position: absolute;
+        filter: drop-shadow(0 2px 3px #102a5355);
+        pointer-events: none;
+      }
+      .mark.pulse {
+        position: absolute;
+        box-sizing: border-box;
+        border: 3px solid #ec4899;
+        background: rgba(236, 72, 153, 0.2);
+        box-shadow: 0 0 0 2px white;
+        border-radius: 50%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      .aifa-status-pill {
+        position: fixed;
+        top: var(--space-3);
+        right: var(--space-3);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-window);
+        background: var(--color-well);
+        border: 1px solid var(--color-line);
+        color: var(--color-text);
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: var(--size-system);
+        font-weight: 600;
+        pointer-events: none;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 16px var(--color-shadow);
+      }
+      .aifa-status-dot {
+        width: var(--space-2);
+        height: var(--space-2);
+        border-radius: 50%;
+        background: var(--color-ice);
+      }
+    </style>
+  </head>
+  <body>
+    <script src="label.js"></script>
+    <script src="overlay.js"></script>
+  </body>
+</html>
